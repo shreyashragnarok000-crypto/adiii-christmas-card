@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎄 Merry Christmas Aaditee 🎁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(120deg,#e8f9ff,#ffffff);
+  overflow-x:hidden;
+  text-align:center;
+}
+
+/* ❄️ Snowfall */
+.snow{
+  position:fixed;
+  top:-10px;
+  animation: fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* 🎁 Gift */
+.gift{
+  width:170px;
+  margin:120px auto 25px;
+  cursor:pointer;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* Button */
+.btn{
+  padding:14px 36px;
+  border:none;
+  border-radius:35px;
+  font-size:18px;
+  background:#3aa8ff;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
+
+/* Sections */
+.section{
+  display:none;
+  padding:40px 20px;
+}
+
+/* Cards */
+.cards{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:30px;
+}
+.card{
+  width:120px;
+  height:80px;
+  background:#fff0f5;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  animation: float 2s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* Message Box */
+.message{
+  max-width:450px;
+  margin:40px auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 45px rgba(0,0,0,.2);
+}
+
+/* Typewriter */
+.type{
+  font-size:24px;
+  font-family:'Pacifico',cursive;
+}
+
+/* 🎆 Fireworks */
+.firework{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:transparent;
+  border-radius:50%;
+  animation: explode 1.5s ease-out forwards;
+}
+@keyframes explode{
+  0%{transform:scale(1);opacity:1;}
+  100%{transform:scale(25);opacity:0;}
+}
+
+.footer{
+  margin:40px;
+  font-size:14px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="margin-top:40px;font-family:'Pacifico',cursive;">
+For My Lovely Sister ❤️
+</h1>
+
+<img src="https://cdn-icons-png.flaticon.com/512/3530/3530337.png"
+     class="gift" onclick="openGift()">
+
+<p>Tap the gift 🎁</p>
+
+<!-- Section 1 -->
+<div class="section" id="section1">
+  <h2 class="type" id="type1"></h2>
+  <br>
+  <button class="btn" onclick="next(2)">Open it 🎄</button>
+</div>
+
+<!-- Section 2 -->
+<div class="section" id="section2">
+  <h2>Just for you, Aaditee 🎁💝</h2>
+  <p>I don’t need a gift because…</p>
+
+  <div class="cards">
+    <div class="card">You</div>
+    <div class="card">are</div>
+    <div class="card">my</div>
+    <div class="card">best</div>
+    <div class="card">gift 🎁</div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="next(3)">Next ✨</button>
+</div>
+
+<!-- Section 3 -->
+<div class="section" id="section3">
+  <h2 style="font-family:'Pacifico',cursive;">
+    Merry Christmas, Aaditee 🎄❤️
+  </h2>
+
+  <div class="message">
+    <p>
+      Merry Christmas, Aaditee🎄❤️   
+      This christmas May your life always sparkle with joy, love and endless magic ✨🎁
+    </p>
+  </div>
+
+  <button class="btn" onclick="fireworks()">Fireworks 🎆</button>
+</div>
+
+<div class="footer">
+Made by Shreyash ❄️ just for Aadii 
+</div>
+
+<script>
+/* ❄️ Snow */
+for(let i=0;i<50;i++){
+  let snow=document.createElement("div");
+  snow.innerHTML="❄️";
+  snow.className="snow";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.animationDuration=3+Math.random()*5+"s";
+  snow.style.fontSize=10+Math.random()*20+"px";
+  document.body.appendChild(snow);
+}
+
+/* 🎁 Open Gift */
+function openGift(){
+  document.querySelector('.gift').style.display='none';
+  document.getElementById('section1').style.display='block';
+  typeText("This Christmas, something very special for Aaditee 🎁");
+}
+
+/* Typewriter */
+function typeText(text){
+  let i=0;
+  let el=document.getElementById("type1");
+  let timer=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i===text.length) clearInterval(timer);
+  },70);
+}
+
+function next(n){
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.getElementById("section"+n).style.display="block";
+}
+
+/* 🎆 Fireworks Animation */
+function fireworks(){
+  for(let i=0;i<25;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*60+"vh";
+    f.style.background=`radial-gradient(circle, 
+      hsl(${Math.random()*360},100%,60%), 
+      transparent)`;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1500);
+  }
+}
+</script>
+
+</body>
+</html>
